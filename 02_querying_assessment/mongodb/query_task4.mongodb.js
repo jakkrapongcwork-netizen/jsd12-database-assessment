@@ -18,4 +18,23 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. เปิดดู Collection orders ใน MogoDB Extension
+// 2. ใช้คำสั่ง use("chrome-burger-db"); เพื่อเรียกใช้งาน Database
+// 3. Stage แรก ใช้ $group
+//  3.1 ค่า _id ให้ใส่เป็น null เพื่อเลือก Collection ทั้งหมด
+// 3.2 ตั้งชื่อ field ว่า total_price เพื่อให้แส้งชื่อนี้
+// 3.3 ใช้ Query $sum แล้วดำเนินการ field total_price เพื่อให้รวมค่าทั้งหมด
+// 4. Stage 2 ใช้คำสั่ง $project เพื่อให้แสดงเฉพาะค่า total_price
+
+use("chrome-burger-db");
+
+db.orders.aggregate([
+    { $group:{
+        _id: null,
+        total_price:{ $sum:"$total_price"}
+    }},
+    {$project:{
+        _id:0,
+        total_price:1
+    }},
+]);

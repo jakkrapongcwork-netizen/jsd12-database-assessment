@@ -17,4 +17,20 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. เปิดดู Collection ingredients ใน MogoDB Extension
+// 2. ใช้คำสั่ง use("chrome-burger-db"); เพื่อเรียกใช้งาน Database
+// 3. Stage แรก ใช้ $match เพื่อเข้าไปใน field stock_level
+// 4. ใช้ Query $gte เพื่อเลือกวัตถุดิบที่เหลือเท่ากับหรือมากกว่า 100
+// 5. อาจจะทำ Stage 2 เพื่อเรียงลำดับ stock_level จากน้อยไปมาก
+
+use("chrome-burger-db");
+
+db.ingredients.aggregate([
+    {$match:{stock_level:{$gte:100}}},
+    {$sort: {stock_level:1}}
+]);
+
+// db.ingredients.aggregate([
+//     {$match:{stock_level:{$lt:100}}},
+//     {$sort: {stock_level:1}}
+// ]);

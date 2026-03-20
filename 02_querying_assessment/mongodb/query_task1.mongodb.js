@@ -17,8 +17,13 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. เปิดดู Collection menu_items ใน MogoDB Extension
+// 2. ใช้คำสั่ง use("chrome-burger-db"); เพื่อเรียกใช้งาน Database
+// 3. พิมพ์คำสั่ง เข้าไปที่ chrome-burger-db Database Collection menu_items และใช้ Query find()
+// 4. เลือกไปที่ Field price
+// 5. ใช้ Query $ls เพื่อ เลือกดู price ที่ราคาน้อยกว่า $10.00
+// 6. อาจจะ ใช้ Query sort เพื่อเรียงลำดับข้อมูลจากราคาน้อยไปมาก เพื่อให้ดูข้อมูลง่ายขึ้น
 
 use("chrome-burger-db");
 
-db.ingredients.find({});
+db.menu_items.find({price:{$lt:10.00}}).sort({ price:1});
