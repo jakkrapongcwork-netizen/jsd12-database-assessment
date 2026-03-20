@@ -18,3 +18,17 @@
 --
 -- Your thinking:
 --
+
+-- db.orders.aggregate([
+--     { $group:{
+--         _id: null,
+--         total_price:{ $sum:"$total_price"}
+--     }},
+--     {$project:{
+--         _id:0,
+--         total_price:1
+--     }},
+-- ]);
+
+SELECT sum(total_price)
+FROM orders

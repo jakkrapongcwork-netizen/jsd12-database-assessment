@@ -18,3 +18,9 @@
 --
 -- Your thinking:
 --
+
+-- db.menu_items.find({price:{$lt:10.00}}).sort({ price:1});
+
+SELECT *
+FROM   MenuItems
+WHERE price < 10

@@ -18,3 +18,13 @@
 --
 -- Your thinking:
 --
+
+-- db.ingredients.aggregate([
+--     {$match:{stock_level:{$gte:100}}},
+--     {$sort: {stock_level:1}}
+-- ]);
+
+SELECT 
+    stock_level
+FROM   Ingredients
+WHERE stock_level >= 100

@@ -19,3 +19,30 @@
 --
 -- Your thinking:
 --
+
+-- db.orders.aggregate([
+--     {$match: {'staff.first_name':'Jane','staff.last_name':'Doe'}},
+--     {$unwind: "$items"},
+--     {$project : {
+--         _id:0,
+--         order_date:1,
+--         'items.price':1}},
+--     { $sort: {order_date: 1 } }
+-- ]);
+
+-- DROP TABLE IF EXISTS OrderItems CASCADE;
+-- DROP TABLE IF EXISTS RecipeItems CASCADE;
+-- DROP TABLE IF EXISTS Orders CASCADE;
+-- DROP TABLE IF EXISTS MenuItems CASCADE;
+-- DROP TABLE IF EXISTS Ingredients CASCADE;
+-- DROP TABLE IF EXISTS Staff CASCADE;
+-- DROP TABLE IF EXISTS Suppliers CASCADE;
+
+
+SELECT 
+    staff.first_name,
+    staff.last_name,
+    order_date,
+    total_price
+FROM orders
+JOIN staff On orders.staff_id = staff.staff_id
